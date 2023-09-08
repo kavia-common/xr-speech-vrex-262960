@@ -16,45 +16,29 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 ##########################################################################
-include_HEADERS = xrsv.h xrsv_http/xrsv_http.h xrsv_ws/xrsv_ws.h xrsv_ws_nextgen/xrsv_ws_nextgen.h
+include_HEADERS = xrsv.h xrsv_http/xrsv_http.h xrsv_ws_nextgen/xrsv_ws_nextgen.h
 lib_LTLIBRARIES = libxrsv.la
 
 AUTOMAKE_OPTIONS = subdir-objects
 
-AM_CPPFLAGS = -I$(srcdir)/xrsv_http -I$(srcdir)/xrsv_ws -I$(srcdir)/xrsv_ws_nextgen
+AM_CPPFLAGS = -I$(srcdir)/xrsv_http -I$(srcdir)/xrsv_ws_nextgen
 
 libxrsv_la_SOURCES = xrsv_version.h                                 \
                      xrsv.c                                         \
                      xrsv_utils.c                                   \
                      xrsv_http/xrsv_http.c                          \
-                     xrsv_ws/xrsv_ws.c                              \
-                     xrsv_ws/xrsv_ws_request.c                      \
-                     xrsv_ws/xrsv_ws_action.c                       \
-                     xrsv_ws/xrsv_ws_action_phone.c                 \
                      xrsv_ws_nextgen/xrsv_ws_nextgen.c              \
                      xrsv_ws_nextgen/xrsv_ws_nextgen_msgtype.c      \
                      xrsv_ws_nextgen/xrsv_ws_nextgen_tv_control.c  
 
 BUILT_SOURCES = xrsv_version.h                                      \
-                xrsv_ws/xrsv_ws_request.c                           \
-                xrsv_ws/xrsv_ws_action.c                            \
-                xrsv_ws/xrsv_ws_action_phone.c                      \
                 xrsv_ws_nextgen/xrsv_ws_nextgen_msgtype.c           \
                 xrsv_ws_nextgen/xrsv_ws_nextgen_tv_control.c
 
 CLEANFILES    = xrsv_version.h                                      \
-                xrsv_ws/xrsv_ws_request.c                           \
-                xrsv_ws/xrsv_ws_action.c                            \
-                xrsv_ws/xrsv_ws_action_phone.c                      \
                 xrsv_ws_nextgen/xrsv_ws_nextgen_msgtype.c           \
                 xrsv_ws_nextgen/xrsv_ws_nextgen_tv_control.c
 
-xrsv_ws/xrsv_ws_request.c: xrsv_ws/xrsv_ws_request.hash
-	${STAGING_BINDIR_NATIVE}/gperf --output-file=$(srcdir)/xrsv_ws/xrsv_ws_request.c $(srcdir)/xrsv_ws/xrsv_ws_request.hash
-xrsv_ws/xrsv_ws_action.c: xrsv_ws/xrsv_ws_action.hash
-	${STAGING_BINDIR_NATIVE}/gperf --output-file=$(srcdir)/xrsv_ws/xrsv_ws_action.c $(srcdir)/xrsv_ws/xrsv_ws_action.hash
-xrsv_ws/xrsv_ws_action_phone.c: xrsv_ws/xrsv_ws_action_phone.hash
-	${STAGING_BINDIR_NATIVE}/gperf --output-file=$(srcdir)/xrsv_ws/xrsv_ws_action_phone.c $(srcdir)/xrsv_ws/xrsv_ws_action_phone.hash
 xrsv_ws_nextgen/xrsv_ws_nextgen_msgtype.c: xrsv_ws_nextgen/xrsv_ws_nextgen_msgtype.hash
 	${STAGING_BINDIR_NATIVE}/gperf --output-file=$(srcdir)/xrsv_ws_nextgen/xrsv_ws_nextgen_msgtype.c $(srcdir)/xrsv_ws_nextgen/xrsv_ws_nextgen_msgtype.hash
 xrsv_ws_nextgen/xrsv_ws_nextgen_tv_control.c: xrsv_ws_nextgen/xrsv_ws_nextgen_tv_control.hash

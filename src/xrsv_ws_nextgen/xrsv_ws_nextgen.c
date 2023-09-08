@@ -648,7 +648,7 @@ void xrsv_ws_nextgen_handler_ws_session_begin(void *data, const uuid_t uuid, xrs
    // End Clear
 
    if (transcription_in != NULL) {
-      rc |= json_object_set_new_nocheck(obj->obj_init_stb, XRSV_WS_NEXTGEN_JSON_KEY_TEXT, transcription_in ? json_string(transcription_in) : json_string(""));
+      rc |= json_object_set_new_nocheck(obj->obj_init_stb, XRSV_WS_NEXTGEN_JSON_KEY_TEXT, json_string(transcription_in));
    } else {
       // Make sure this is cleared in case previous session created it.
       json_object_del(obj->obj_init_stb, XRSV_WS_NEXTGEN_JSON_KEY_TEXT);
