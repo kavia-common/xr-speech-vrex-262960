@@ -211,8 +211,11 @@ xrsv_ws_nextgen_object_t xrsv_ws_nextgen_create(const xrsv_ws_nextgen_params_t *
    if(params->test_flag) {
       rc |= json_array_append_new(obj_capabilities, json_string("TEST"));
    }
-   if(params->bypass_wuw_verification) {
-      rc |= json_array_append_new(obj_capabilities, json_string("BYPASS_WUW"));
+   if(params->bypass_wuw_verify_success) {
+      rc |= json_array_append_new(obj_capabilities, json_string("BYPASS_WUW_FORCE_SUCCESS"));
+   }
+   if(params->bypass_wuw_verify_failure) {
+      rc |= json_array_append_new(obj_capabilities, json_string("BYPASS_WUW_FORCE_FAILURE"));
    }
 
    if(params->experience) {

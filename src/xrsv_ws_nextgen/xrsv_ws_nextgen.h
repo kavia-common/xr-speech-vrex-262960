@@ -59,18 +59,19 @@
 /// @brief XRSV_WS_NEXTGEN param structure
 /// @details The param data structure is used to provide input parameters to the xrsv_ws_nextgen_open() function.  All string parameters must be NULL-terminated.  If a string parameter is not present, NULL must be set for it.
 typedef struct {
-   const char *device_id;               ///< The client device's unique identifier
-   const char *account_id;              ///< The user's account identifier
-   const char *partner_id;              ///< The network's partner identifier
-   const char *experience;              ///< User experience identifier
-   const char *audio_profile;           ///< Device audio profile
-   const char *audio_model;             ///< Device audio model
-   const char *language;                ///< The device's language
-   const char *device_mac;              ///< The device's MAC address
-   bool        test_flag;               ///< True if the device is used for testing only, otherwise false
-   bool        bypass_wuw_verification; ///< True if the server WUW verification is bypassed, otherwise false
-   bool        mask_pii;                ///< True if the PII must be masked from the log
-   void       *user_data;               ///< User data that is passed in to all of the callbacks
+   const char *device_id;                 ///< The client device's unique identifier
+   const char *account_id;                ///< The user's account identifier
+   const char *partner_id;                ///< The network's partner identifier
+   const char *experience;                ///< User experience identifier
+   const char *audio_profile;             ///< Device audio profile
+   const char *audio_model;               ///< Device audio model
+   const char *language;                  ///< The device's language
+   const char *device_mac;                ///< The device's MAC address
+   bool        test_flag;                 ///< True if the device is used for testing only, otherwise false
+   bool        bypass_wuw_verify_success; ///< True if the server WUW verification is bypassed (return success), otherwise false
+   bool        bypass_wuw_verify_failure; ///< True if the server WUW verification is bypassed (return failure), otherwise false
+   bool        mask_pii;                  ///< True if the PII must be masked from the log
+   void       *user_data;                 ///< User data that is passed in to all of the callbacks
 } xrsv_ws_nextgen_params_t;
 
 /// @brief XRSV_WS_NEXTGEN received message structure
